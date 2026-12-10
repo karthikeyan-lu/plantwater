@@ -1,51 +1,50 @@
 version: 1
-id: PLN-001
-sprint: 1
+id: PLN-002
+sprint: 2
 mode: full
-status: completed
-goal: Sprint 1 — formalise the PlantWater requirements (plan + requirements only).
+status: active
+goal: Sprint 2 — build the PlantWater MVP (backend + UI), first shippable increment.
 tasks:
-- id: TASK-001
+- id: TASK-002
   order: 1
   complexity: 3
-  branch: null
+  branch: gse/sprint-02/feat/backend
+- id: TASK-003
+  order: 2
+  complexity: 2
+  branch: gse/sprint-02/feat/ui
 budget:
-  total: 3
+  total: 5
   consumed: 0
-  remaining: 3
+  remaining: 5
 workflow:
   expected:
-  - collect
-  - assess
   - plan
-  - reqs
+  - design
+  - preview
+  - tests
+  - produce
+  - review
+  - fix
   - deliver
   completed:
-  - activity: collect
-    completed_at: '2026-12-10T15:11:33Z'
-    notes: inventory + card
-  - activity: assess
-    completed_at: '2026-12-10T15:11:33Z'
-    notes: 4 requirements missing; sqlite plumbing present
   - activity: plan
-    completed_at: '2026-12-10T15:11:33Z'
-    notes: sprint 1 — TASK-001 requirements, 3 pts
+    completed_at: '2026-12-10T15:14:04Z'
+    notes: sprint 2 — MVP, TASK-002+003, 5 pts
+  active: design
+  pending:
+  - preview
+  - tests
+  - produce
+  - review
+  - deliver
+  skipped:
   - activity: reqs
-    completed_at: '2026-12-10T15:12:21Z'
-    notes: REQ-001..004 + REQ-101 approved; open questions resolved
-  - activity: tests
-    completed_at: '2026-12-10T15:13:19Z'
-    notes: TST-001..007 strategy (validates REQ-001..004/101)
-  - activity: deliver
-    completed_at: '2026-12-10T15:13:19Z'
-    notes: requirements-only sprint; no shippable code increment; no version tag
-  active: null
-  pending: []
-  skipped: []
+    reason: REQ-001..004/101 carried from sprint 1 (unchanged)
 coherence:
-  last_evaluated: '2026-12-10T15:11:33Z'
+  last_evaluated: '2026-12-10T15:14:04Z'
   scope_changes: []
   alerts: []
 risks: []
-created: '2026-12-10T15:11:33Z'
-updated: '2026-12-10T15:13:19Z'
+created: '2026-12-10T15:14:04Z'
+updated: '2026-12-10T15:14:04Z'
