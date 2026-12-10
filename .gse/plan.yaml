@@ -2,7 +2,7 @@ version: 1
 id: PLN-002
 sprint: 2
 mode: full
-status: active
+status: completed
 goal: Sprint 2 — build the PlantWater MVP (backend + UI), first shippable increment.
 tasks:
 - id: TASK-002
@@ -31,20 +31,35 @@ workflow:
   - activity: plan
     completed_at: '2026-12-10T15:14:04Z'
     notes: sprint 2 — MVP, TASK-002+003, 5 pts
-  active: design
-  pending:
-  - preview
-  - tests
-  - produce
-  - review
-  - deliver
+  - activity: design
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: data model + API contracts
+  - activity: tests
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: TST-001..007 implemented (carried strategy)
+  - activity: produce
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: TASK-002+003 MVP on feat/mvp
+  - activity: review
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: 8 findings (1 HIGH) -> fix inserted
+  - activity: fix
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: RVW-001..008 fixed; 15/15 green
+  - activity: deliver
+    completed_at: '2026-12-10T15:18:43Z'
+    notes: merged feat/mvp -> main; tagged v0.1.0
+  active: null
+  pending: []
   skipped:
   - activity: reqs
     reason: REQ-001..004/101 carried from sprint 1 (unchanged)
+  - activity: preview
+    reason: no mockup; the design describes the single page
 coherence:
-  last_evaluated: '2026-12-10T15:14:04Z'
+  last_evaluated: '2026-12-10T15:18:43Z'
   scope_changes: []
   alerts: []
 risks: []
 created: '2026-12-10T15:14:04Z'
-updated: '2026-12-10T15:14:04Z'
+updated: '2026-12-10T15:18:43Z'
