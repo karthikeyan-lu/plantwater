@@ -68,3 +68,19 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Reversibility:** Low cost
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-003 — "Today" is the server's calendar date
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Inform
+- **Date:** 2026-12-10
+- **Activity:** /gse:reqs
+- **Decision:** The reference "today" for the due computation is the **server's** calendar date (ISO, day granularity).
+- **Context:** REQ-002 needs a single definition of "today"; the app is server-backed (SQLite) and single-user, so one clock suffices and avoids client-timezone ambiguity.
+- **Rationale:** one source of time; deterministic and easily tested. The alternative (the browser's local date) would make tests environment-dependent.
+- **Reversibility:** Medium cost — would move the comparison to the client
+- **Traces:**
+  - derives_from: [REQ-002]
+- **Status:** accepted
+- **Decided by:** user
