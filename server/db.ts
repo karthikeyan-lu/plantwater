@@ -4,7 +4,13 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-export type Item = { id: number; title: string; created_at: string };
+// One row of the plants table (column names, as stored in SQLite).
+export type PlantRow = {
+  id: number;
+  name: string;
+  interval_days: number;
+  last_watered: string;
+};
 
 // Pass ":memory:" in the tests: a fresh, empty database each time.
 export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
@@ -14,24 +20,58 @@ export function openDb(dataDir: string, dbFile = "app.db"): DatabaseSync {
     file = join(dataDir, dbFile);
   }
   const db = new DatabaseSync(file);
-  // Add a table: one more CREATE TABLE IF NOT EXISTS here (see docs/stack.md).
+  // Add a table: one more CREATE TABLE IF NOT EXISTS here (see STACK.md).
+  // Never drop or rename a table that holds data on the server.
   db.exec(`
-    CREATE TABLE IF NOT EXISTS items (
-      id         INTEGER PRIMARY KEY AUTOINCREMENT,
-      title      TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    CREATE TABLE IF NOT EXISTS plants (
+      id           INTEGER PRIMARY KEY AUTOINCREMENT,
+      name         TEXT NOT NULL,
+      interval_days INTEGER NOT NULL,
+      last_watered TEXT NOT NULL
     )
   `);
   return db;
 }
 
-export function listItems(db: DatabaseSync): Item[] {
-  return db.prepare("SELECT id, title, created_at FROM items ORDER BY id").all() as Item[];
+export function listPlants(db: DatabaseSync): PlantRow[] {
+  return db
+    .prepare("SELECT id, name, interval_days, last_watered FROM plants ORDER BY id")
+    .all() as PlantRow[];
 }
 
-export function addItem(db: DatabaseSync, title: string): Item {
-  const row = db
-    .prepare("INSERT INTO items (title) VALUES (?) RETURNING id, title, created_at")
-    .get(title) as Item;
-  return row;
+export function getPlant(db: DatabaseSync, id: number): PlantRow | undefined {
+  return db
+    .prepare("SELECT id, name, interval_days, last_watered FROM plants WHERE id = ?")
+    .get(id) as PlantRow | undefined;
+}
+
+export function addPlant(
+  db: DatabaseSync,
+  name: string,
+  intervalDays: number,
+  lastWatered: string,
+): PlantRow {
+  return db
+    .prepare(
+      `INSERT INTO plants (name, interval_days, last_watered)
+       VALUES (?, ?, ?)
+       RETURNING id, name, interval_days, last_watered`,
+    )
+    .get(name, intervalDays, lastWatered) as PlantRow;
+}
+
+// Sets last_watered to the given date; returns the updated row, or undefined
+// when the id is unknown. Watering twice in a row is idempotent (same date).
+export function waterPlant(
+  db: DatabaseSync,
+  id: number,
+  lastWatered: string,
+): PlantRow | undefined {
+  return db
+    .prepare(
+      `UPDATE plants SET last_watered = ?
+       WHERE id = ?
+       RETURNING id, name, interval_days, last_watered`,
+    )
+    .get(lastWatered, id) as PlantRow | undefined;
 }
