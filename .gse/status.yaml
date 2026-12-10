@@ -79,7 +79,48 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # At each sprint close, /gse:compound Axe 2 summarizes raw observations
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
-workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+- axis: process_deviation
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-10T15:24:40Z"
+  summary_text: "Two process deviations: the protect-main hook blocked a direct commit to main (docs/rename had to route through a short branch + --no-ff), and the Dockerfile ARG SOURCE_COMMIT cache-bust warning recurred across deploy builds. Both were handled in-sprint and converted into documented lessons + review checks."
+  key_observations:
+  - "protect-main block on direct main commit"
+  - "recurring Dockerfile ARG SOURCE_COMMIT warning"
+  severity_trend: stable
+  count_raw_entries: 2
+- axis: workflow_health
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-10T15:24:40Z"
+  summary_text: "Full-mode workflow ran end to end (plan -> design -> tests -> produce -> review -> fix -> deliver) with REQS and PREVIEW legitimately skipped (requirements carried from sprint 1; no mockup). REVIEW triggered a conditional FIX insertion (8 findings); delivery was followed by a successful deploy (app live)."
+  key_observations:
+  - "full workflow; reqs + preview skipped"
+  - "fix inserted after review (8 findings)"
+  severity_trend: stable
+  count_raw_entries: 2
+- axis: quality_trends
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-10T15:24:40Z"
+  summary_text: "15/15 tests green and build green; 8 review findings (1 HIGH, 2 MEDIUM, 5 LOW) all fixed in a single FIX pass. Signals: a design contract line was neither implemented nor tested (RVW-001), a performance test was tautological (RVW-003), and comments/test names overstated behaviour (RVW-002/004, AI-integrity)."
+  key_observations:
+  - "RVW-001 HIGH contract gap"
+  - "RVW-003 tautological perf test"
+  - "RVW-002/004 AI-integrity"
+  severity_trend: improving
+  count_raw_entries: 1
+- axis: sprint_velocity
+  sprint: 2
+  summarized: true
+  timestamp: "2026-12-10T15:24:40Z"
+  summary_text: "2 tasks / 5 complexity points delivered against a 5-point budget (100% on target). Single feature branch gse/sprint-02/feat/mvp merged --no-ff into main and tagged v0.1.0; no velocity risk surfaced."
+  key_observations:
+  - "2 tasks / 5 pts"
+  - "budget fully consumed; no overshoot"
+  severity_trend: stable
+  count_raw_entries: 1
 
 last_activity: "/gse:deliver"
 last_activity_timestamp: "2026-12-10T15:18:43Z"

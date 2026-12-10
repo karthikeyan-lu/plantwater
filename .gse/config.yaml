@@ -23,6 +23,12 @@ decisions:
   - merge-strategy
 guardrails:
   sensitivity: auto
+review:
+  custom_checks:
+  - "A documented 'never throws / corrupt input → empty' contract is implemented AND covered by a test."
+  - "Any time/date computation states and uses one clock (the server's local date) — never a UTC-vs-local drift."
+  - "A performance test must exercise the real path (the derivation/API over seeded data), not a tautological in-memory proxy."
+  - "Comments and test names must not overstate behaviour — verify the claim matches the code/test (AI-integrity)."
 complexity:
   budget_per_sprint: 10
 health:

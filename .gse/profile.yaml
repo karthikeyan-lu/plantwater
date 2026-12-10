@@ -70,6 +70,14 @@ competency_map:
       last_session: "2026-12-10"
       mode: contextual
     test-evidence-integrity:
+      level: practiced
+      last_session: "2026-12-10"
+      mode: contextual
+    git-guardrails:
+      level: practiced
+      last_session: "2026-12-10"
+      mode: contextual
+    docker-build-caching:
       level: explained
       last_session: "2026-12-10"
       mode: contextual
