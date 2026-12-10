@@ -1,6 +1,8 @@
-# miniproject
+# PlantWater
 
-<One sentence: who it is for, which problem it solves.>
+A person who keeps houseplants records when each was watered and sees which are due today.
+
+**Live:** <https://plantwater-v06.gse.streamtex.org>
 
 ## Run it
 
