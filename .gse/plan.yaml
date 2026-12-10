@@ -30,9 +30,11 @@ workflow:
   - activity: plan
     completed_at: '2026-12-10T15:11:33Z'
     notes: sprint 1 — TASK-001 requirements, 3 pts
-  active: reqs
-  pending:
-  - deliver
+  - activity: reqs
+    completed_at: '2026-12-10T15:12:21Z'
+    notes: REQ-001..004 + REQ-101 approved; open questions resolved
+  active: deliver
+  pending: []
   skipped: []
 coherence:
   last_evaluated: '2026-12-10T15:11:33Z'
@@ -40,4 +42,4 @@ coherence:
   alerts: []
 risks: []
 created: '2026-12-10T15:11:33Z'
-updated: '2026-12-10T15:11:33Z'
+updated: '2026-12-10T15:12:21Z'

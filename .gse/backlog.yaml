@@ -11,10 +11,10 @@ items:
     derives_from:
     - INT-card
   acceptance_criteria: docs/sprints/sprint-01/reqs.md holds REQ-001..REQ-004, each with testable acceptance criteria; card open questions resolved or recorded.
-  status: planned
+  status: done
   requires_review: false
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-10T15:12:21Z'
   origin: ad-hoc
   origin_ref: docs/project.md
   git:

@@ -3,7 +3,7 @@ gse:
   type: requirement
   sprint: 1
   branch: null
-  status: draft
+  status: approved
   created: "2026-12-10"
   updated: "2026-12-10"
   traces:
@@ -22,7 +22,7 @@ gse:
 ### REQ-001 — Add a plant
 
 - **Feature:** plantcare
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -39,7 +39,7 @@ gse:
 ### REQ-002 — See which plants are due
 
 - **Feature:** plantcare
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -56,7 +56,7 @@ gse:
 ### REQ-003 — Water a plant
 
 - **Feature:** plantcare
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -72,7 +72,7 @@ gse:
 ### REQ-004 — PlantWater state survives a reload
 
 - **Feature:** plantcare
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -90,7 +90,7 @@ gse:
 ### REQ-101 — The list and due computation are fast
 
 - **Feature:** plantcare
-- **Status:** draft
+- **Status:** approved
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** non-functional
