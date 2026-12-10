@@ -1,4 +1,5 @@
-// Unit tests for the pure due derivation (REQ-002): TST-003, TST-004 and TST-007.
+// Unit tests for the pure due derivation (REQ-002): TST-003 and TST-004.
+// TST-007 (REQ-101) times the real GET /api/plants path in tests/api.test.ts.
 import { describe, expect, it } from "vitest";
 import { daysSince, isDue } from "../server/due";
 
@@ -21,19 +22,5 @@ describe("isDue (REQ-002)", () => {
     expect(daysSince("2026-11-30", "2026-12-10")).toBe(10);
     expect(daysSince(TODAY, TODAY)).toBe(0);
     expect(isDue("2026-12-11", 7, TODAY)).toBe(false); // future date is never due
-  });
-
-  it("TST-007: computes the due list for 100 plants in under 200 ms", () => {
-    const plants = Array.from({ length: 100 }, (_, i) => ({
-      lastWatered: `2026-11-${String((i % 28) + 1).padStart(2, "0")}`,
-      intervalDays: 7,
-    }));
-
-    const start = performance.now();
-    const due = plants.filter((p) => isDue(p.lastWatered, p.intervalDays, TODAY));
-    const elapsed = performance.now() - start;
-
-    expect(due.length).toBeGreaterThan(0);
-    expect(elapsed).toBeLessThan(200);
   });
 });

@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
+import * as api from "../src/api";
 
 vi.mock("../src/api", () => ({
   fetchPlants: vi.fn(async () => [
@@ -50,8 +51,24 @@ describe("PlantWater page", () => {
     await screen.findByText("Fern");
     expect(screen.getByText("due today")).toBeTruthy(); // Fern is due
 
-    fireEvent.click(screen.getByRole("button", { name: "Water Fern" }));
+    fireEvent.click(screen.getByRole("button", { name: "Water Fern (id 1)" }));
 
     await waitFor(() => expect(screen.queryByText("due today")).toBeNull());
+  });
+
+  it("REQ-004 AC1: reloading the page re-fetches and shows the same plants", async () => {
+    const fetchPlants = vi.mocked(api.fetchPlants);
+    fetchPlants.mockClear();
+
+    const first = render(<App />);
+    expect(await screen.findByText("Fern")).toBeTruthy();
+    expect(fetchPlants).toHaveBeenCalledTimes(1);
+
+    first.unmount();
+
+    render(<App />);
+    expect(await screen.findByText("Fern")).toBeTruthy();
+    expect(screen.getByText("Cactus")).toBeTruthy();
+    expect(fetchPlants).toHaveBeenCalledTimes(2);
   });
 });

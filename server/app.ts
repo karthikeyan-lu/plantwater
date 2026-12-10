@@ -13,9 +13,13 @@ export type Plant = {
   due: boolean;
 };
 
-// "Today" is the server's calendar date (DEC-003). Exported so it can be replaced.
+// "Today" is the server's *local* calendar date (DEC-003), not the UTC date: getFullYear/
+// getMonth/getDate read the machine's local timezone. Exported so it can be replaced.
 export function today(): string {
-  return new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
 }
 
 const NAME_MAX = 50;
@@ -40,9 +44,14 @@ export function createApp(db: DatabaseSync, getToday: () => string = today) {
   });
 
   // REQ-002 / REQ-004: the list, each plant carrying its current `due` flag.
+  // Design contract: load never throws; a corrupt or unusable database yields an empty list.
   app.get("/api/plants", (_req, res) => {
-    const now = getToday();
-    res.json(listPlants(db).map((row) => toPlant(row, now)));
+    try {
+      const now = getToday();
+      res.json(listPlants(db).map((row) => toPlant(row, now)));
+    } catch {
+      res.json([]);
+    }
   });
 
   // REQ-001: record a plant. A newly added plant counts as watered today.

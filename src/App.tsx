@@ -63,7 +63,11 @@ export default function App() {
           <li key={plant.id} className={plant.due ? "plant due" : "plant"}>
             <span className="plant-name">{plant.name}</span>
             {plant.due && <span className="plant-due">due today</span>}
-            <button type="button" aria-label={`Water ${plant.name}`} onClick={() => onWater(plant.id)}>
+            <button
+              type="button"
+              aria-label={`Water ${plant.name} (id ${plant.id})`}
+              onClick={() => onWater(plant.id)}
+            >
               Water
             </button>
           </li>

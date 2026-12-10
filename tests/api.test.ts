@@ -60,9 +60,16 @@ describe("plants API", () => {
 
     const res = await request(app).get("/api/plants");
     expect(res.body).toEqual([]);
+
+    // REQ-001 boundary: exactly 50 characters is accepted (the 1–50 limit is inclusive).
+    const atLimit = await request(app)
+      .post("/api/plants")
+      .send({ name: "x".repeat(50), intervalDays: 7 });
+    expect(atLimit.status).toBe(201);
+    expect(atLimit.body.name).toBe("x".repeat(50));
   });
 
-  it("TST-005: watering clears a due plant and is idempotent", async () => {
+  it("TST-005: watering clears a due plant; re-watering leaves last-watered at today", async () => {
     addPlant(db, "Fern", 7, "2026-12-01"); // 9 days before TODAY -> due
 
     const before = await request(app).get("/api/plants");
@@ -105,5 +112,30 @@ describe("plants API", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("returns an empty list when the database is corrupt, not a 500 (REQ-004, RVW-001)", async () => {
+    db.exec("DROP TABLE plants"); // simulate a corrupt / unusable database
+
+    const res = await request(app).get("/api/plants");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual([]);
+  });
+
+  it("TST-007: serves the due list for 100 plants in under 200 ms (REQ-101)", async () => {
+    for (let i = 0; i < 100; i++) {
+      const day = String((i % 28) + 1).padStart(2, "0");
+      addPlant(db, `Plant ${i}`, 7, `2026-11-${day}`);
+    }
+
+    const start = performance.now();
+    const res = await request(app).get("/api/plants");
+    const elapsed = performance.now() - start;
+
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveLength(100);
+    expect(res.body.some((p: { due: boolean }) => p.due)).toBe(true);
+    expect(elapsed).toBeLessThan(200);
   });
 });
