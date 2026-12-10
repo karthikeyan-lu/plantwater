@@ -1,0 +1,43 @@
+version: 1
+id: PLN-001
+sprint: 1
+mode: full
+status: active
+goal: Sprint 1 — formalise the PlantWater requirements (plan + requirements only).
+tasks:
+- id: TASK-001
+  order: 1
+  complexity: 3
+  branch: null
+budget:
+  total: 3
+  consumed: 0
+  remaining: 3
+workflow:
+  expected:
+  - collect
+  - assess
+  - plan
+  - reqs
+  - deliver
+  completed:
+  - activity: collect
+    completed_at: '2026-12-10T15:11:33Z'
+    notes: inventory + card
+  - activity: assess
+    completed_at: '2026-12-10T15:11:33Z'
+    notes: 4 requirements missing; sqlite plumbing present
+  - activity: plan
+    completed_at: '2026-12-10T15:11:33Z'
+    notes: sprint 1 — TASK-001 requirements, 3 pts
+  active: reqs
+  pending:
+  - deliver
+  skipped: []
+coherence:
+  last_evaluated: '2026-12-10T15:11:33Z'
+  scope_changes: []
+  alerts: []
+risks: []
+created: '2026-12-10T15:11:33Z'
+updated: '2026-12-10T15:11:33Z'

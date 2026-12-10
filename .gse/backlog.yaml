@@ -1,1 +1,36 @@
-items: []
+items:
+- id: TASK-001
+  title: Formalise the PlantWater requirements (REQ-001..004) with testable acceptance criteria
+  description: Elicit and write the four PlantWater requirements from docs/project.md as test-driven REQs with Given/When/Then acceptance criteria; resolve the card open questions.
+  artefact_type: requirement
+  sprint: 1
+  priority: must
+  complexity: 3
+  traces:
+    implements: []
+    derives_from:
+    - INT-card
+  acceptance_criteria: docs/sprints/sprint-01/reqs.md holds REQ-001..REQ-004, each with testable acceptance criteria; card open questions resolved or recorded.
+  status: planned
+  requires_review: false
+  delivered_at: null
+  completed_at: null
+  origin: ad-hoc
+  origin_ref: docs/project.md
+  git:
+    branch: null
+    branch_status: none
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-10T15:11:33Z'
+  updated: '2026-12-10T15:11:33Z'
